@@ -1,0 +1,6 @@
+{
+  "name": "LUXORA",
+  "description": "A modern, minimalist static e-commerce storefront featuring curated fashion, electronics, beauty, home living, and accessories with client-side cart, wishlist, search, and theme switching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

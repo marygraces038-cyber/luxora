@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXORA — Modern Luxury Fashion &amp; Lifestyle Store</title>
+    <meta
+      name="description"
+      content="Discover your style at LUXORA. A curated minimalist storefront featuring women's and men's fashion, audio electronics, skincare, home living, and leather accessories."
+    />
+    <meta property="og:title" content="LUXORA — Discover Your Style" />
+    <meta
+      property="og:description"
+      content="Everything you love, all in one place. Explore timeless fashion, refined electronics, beauty essentials, and architectural home objects."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FAF8F5" />
+
+    <!-- Editorial Google Fonts: Cormorant Garamond (Display) + Plus Jakarta Sans (Body & UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before paint to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('luxora_theme_v1');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Page Loading Curtain -->
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+      <div class="page-loader-inner">
+        <span class="loader-wordmark">LUXORA</span>
+        <div class="loader-track">
+          <div class="loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Slim Announcement Bar -->
+    <div id="announcement-bar" class="announcement-bar" role="region" aria-label="Store promotion">
+      <p class="announcement-text">
+        Complimentary express shipping on orders over $250 &middot; Use code
+        <button type="button" class="inline-code-btn" data-copy-code="LUXORA20">LUXORA20</button>
+        for 20% off seasonal editions
+      </p>
+      <button type="button" id="close-announcement" class="announcement-close" aria-label="Dismiss announcement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Primary Sticky Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <!-- Brand Logo -->
+        <a href="#home" class="brand-logo" aria-label="LUXORA Home">LUXORA</a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#shop" class="nav-link">Shop</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#new-arrivals" class="nav-link">New Arrivals</a>
+          <a href="#offers" class="nav-link">Offers</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Action Icons -->
+        <div class="header-actions">
+          <button type="button" id="open-search-btn" class="icon-btn" aria-label="Open product search" aria-expanded="false" aria-controls="search-overlay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+
+          <button type="button" id="open-wishlist-btn" class="icon-btn icon-btn-badged" aria-label="Open wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span id="wishlist-count" class="count-indicator" hidden>0</span>
+          </button>
+
+          <button type="button" id="open-cart-btn" class="icon-btn icon-btn-badged" aria-label="Open shopping cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span id="cart-count" class="count-indicator" hidden>0</span>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Header Search Bar -->
+      <div id="search-overlay" class="search-overlay" hidden>
+        <div class="container search-overlay-inner">
+          <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            id="header-search-input"
+            class="search-overlay-input"
+            placeholder="Search blazers, audio, skincare, leather goods..."
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          <button type="button" id="close-search-btn" class="text-btn">Close</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="drawer-backdrop" class="backdrop" hidden></div>
+    <aside id="mobile-drawer" class="side-drawer side-drawer-left" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">Menu</span>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#shop" class="mobile-nav-link">Shop</a>
+        <a href="#categories" class="mobile-nav-link">Categories</a>
+        <a href="#new-arrivals" class="mobile-nav-link">New Arrivals</a>
+        <a href="#offers" class="mobile-nav-link">Offers</a>
+        <a href="#about" class="mobile-nav-link">About Us</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" id="mobile-wishlist-trigger" class="btn btn-secondary btn-block">Wishlist</button>
+        <button type="button" id="mobile-cart-trigger" class="btn btn-primary btn-block">Shopping Cart</button>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="hero-media">
+          <img
+            src="images/hero-banner.jpg"
+            alt="LUXORA minimalist showroom featuring travertine walls, ceramic vessels, and draped camel wool outerwear"
+            class="hero-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+        <div class="container hero-content">
+          <p class="hero-kicker animate-rise">Autumn &ndash; Winter Collection &middot; 2026</p>
+          <h1 class="hero-title animate-rise delay-1">Discover Your Style.</h1>
+          <p class="hero-subtitle animate-rise delay-2">Everything you love, all in one place.</p>
+          <div class="hero-actions animate-rise delay-3">
+            <a href="#shop" class="btn btn-gold">Shop Now</a>
+            <a href="#categories" class="btn btn-ghost-light">Explore Collections</a>
+          </div>
+          <dl class="hero-highlights animate-rise delay-4">
+            <div>
+              <dt>12+</dt>
+              <dd>Curated Signature Pieces</dd>
+            </div>
+            <div>
+              <dt>6</dt>
+              <dd>Lifestyle Departments</dd>
+            </div>
+            <div>
+              <dt>30 Days</dt>
+              <dd>Complimentary Returns</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 2. SHOPPING CATEGORIES -->
+      <section id="categories" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">Curated Departments</p>
+              <h2 class="section-title">Shop by Category</h2>
+            </div>
+            <p class="section-lead">Thoughtfully edited essentials spanning tailoring, precision audio, botanical skincare, and modern living.</p>
+          </div>
+
+          <div id="categories-grid" class="categories-grid">
+            <!-- Dynamically rendered by js/script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED PRODUCTS WITH FILTERING, SEARCH & SORT -->
+      <section id="shop" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">The Collection</p>
+              <h2 class="section-title">Featured Products</h2>
+            </div>
+            <p id="results-summary" class="section-summary" aria-live="polite">Showing 12 products</p>
+          </div>
+
+          <!-- Filter, Search & Sort Toolbar -->
+          <div class="shop-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+              <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-tab" data-category="Women's Fashion" role="tab" aria-selected="false">Women's</button>
+              <button type="button" class="filter-tab" data-category="Men's Fashion" role="tab" aria-selected="false">Men's</button>
+              <button type="button" class="filter-tab" data-category="Electronics" role="tab" aria-selected="false">Electronics</button>
+              <button type="button" class="filter-tab" data-category="Beauty Products" role="tab" aria-selected="false">Beauty</button>
+              <button type="button" class="filter-tab" data-category="Home & Living" role="tab" aria-selected="false">Home</button>
+              <button type="button" class="filter-tab" data-category="Shoes & Accessories" role="tab" aria-selected="false">Accessories</button>
+              <button type="button" class="filter-tab" data-category="new-arrivals" role="tab" aria-selected="false">New Arrivals</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="inline-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  type="search"
+                  id="catalog-search-input"
+                  placeholder="Search collection..."
+                  aria-label="Filter products by name"
+                  autocomplete="off"
+                />
+              </div>
+
+              <label class="sort-control" for="sort-select">
+                <span class="sr-only">Sort products</span>
+                <select id="sort-select">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="popular">Sort: Popularity</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="discount">Biggest Discount</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Product Grid -->
+          <div id="products-grid" class="products-grid">
+            <!-- Dynamically rendered by js/script.js -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-products" class="empty-state" hidden>
+            <h3>No matching pieces found</h3>
+            <p>Try adjusting your search term or selecting another department to continue browsing.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-primary">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NEW ARRIVALS EDITORIAL SPOTLIGHT -->
+      <section id="new-arrivals" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">Just Arrived</p>
+              <h2 class="section-title">Seasonal New Arrivals</h2>
+            </div>
+            <button type="button" id="view-all-arrivals-btn" class="link-arrow">
+              Filter in Catalog
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="arrivals-grid" class="arrivals-grid">
+            <!-- Dynamically populated with 3 newest releases -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SPECIAL OFFERS & PROMOTIONAL BANNER -->
+      <section id="offers" class="section offers-section">
+        <div class="container">
+          <div class="offers-split reveal">
+            <div class="offers-media">
+              <img
+                src="images/prod-cashmere-coat.jpg"
+                alt="Tailored camel cashmere coat hung on a brushed brass rail inside the sunlit LUXORA showroom"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="offers-body">
+              <p class="section-kicker">Limited-Time Seasonal Event</p>
+              <h2 class="offers-title">Save up to 25% on Private Edit Editions.</h2>
+              <p class="offers-text">
+                Refresh your wardrobe and living space with our curated autumn-winter archive. Apply code
+                <strong>LUXORA20</strong> inside your shopping cart for an additional 20% off your subtotal.
+              </p>
+
+              <div class="offers-highlights">
+                <div class="offer-item">
+                  <span class="offer-value">25% Off</span>
+                  <span class="offer-label">Outerwear &amp; Tailoring</span>
+                </div>
+                <div class="offer-item">
+                  <span class="offer-value">20% Off</span>
+                  <span class="offer-label">Audio &amp; Skincare Sets</span>
+                </div>
+                <div class="offer-item">
+                  <span class="offer-value">Free</span>
+                  <span class="offer-label">Express Shipping $250+</span>
+                </div>
+              </div>
+
+              <div class="offers-actions">
+                <button type="button" id="shop-offers-btn" class="btn btn-gold">Shop Best Discounts</button>
+                <button type="button" class="btn btn-secondary" data-copy-code="LUXORA20">Copy Code: LUXORA20</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ABOUT US -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="about-grid reveal">
+            <div class="about-statement">
+              <p class="section-kicker">About LUXORA</p>
+              <h2 class="section-title">Designed for quiet longevity and everyday ease.</h2>
+              <p class="about-copy">
+                Founded on the principle that modern retail should feel calm and considered, LUXORA brings together
+                timeless apparel, minimalist audio, clean botanical skincare, and enduring home objects under one roof.
+              </p>
+              <p class="about-copy">
+                Every piece is selected for natural materials, balanced proportion, and honest craftsmanship — free from
+                fleeting trends or unnecessary clutter.
+              </p>
+            </div>
+            <div class="about-pillars">
+              <article class="pillar">
+                <span class="pillar-index">01</span>
+                <h3>Curated Quality</h3>
+                <p>Italian leathers, double-faced wool, anodized aluminum, and cold-pressed botanical formulas.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar-index">02</span>
+                <h3>Global Express Delivery</h3>
+                <p>Protective plastic-free packaging dispatched quickly with complimentary shipping over $250.</p>
+              </article>
+              <article class="pillar">
+                <span class="pillar-index">03</span>
+                <h3>Effortless 30-Day Returns</h3>
+                <p>Try pieces in the comfort of your home with straightforward exchanges and transparent care.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMER REVIEWS -->
+      <section id="reviews" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <p class="section-kicker">Client Impressions</p>
+              <h2 class="section-title">Customer Reviews</h2>
+            </div>
+            <p class="section-lead">Average rating of 4.8 out of 5 across verified customer collections.</p>
+          </div>
+
+          <div id="reviews-grid" class="reviews-grid">
+            <!-- Dynamically rendered by js/script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. NEWSLETTER SUBSCRIPTION -->
+      <section id="newsletter" class="section newsletter-section">
+        <div class="container">
+          <div class="newsletter-box reveal">
+            <div class="newsletter-copy">
+              <p class="section-kicker newsletter-kicker">Private Access</p>
+              <h2 class="newsletter-title">Stay informed on new releases.</h2>
+              <p class="newsletter-text">
+                Receive curated notes on seasonal launches and private archive previews.
+                This static preview validates your email locally without sending data to a server.
+              </p>
+            </div>
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <div class="newsletter-input-group">
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  required
+                  autocomplete="email"
+                />
+                <button type="submit" class="btn btn-gold">Subscribe</button>
+              </div>
+              <p id="newsletter-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-grid reveal">
+            <div class="contact-info">
+              <p class="section-kicker">Client Concierge</p>
+              <h2 class="section-title">Get in Touch</h2>
+              <p class="about-copy">
+                Questions about sizing, materials, or care? Reach our client desk Monday through Saturday, 9:00 AM to 6:00 PM.
+              </p>
+              <dl class="contact-details">
+                <div>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:concierge@luxora-store.example">concierge@luxora-store.example</a></dd>
+                </div>
+                <div>
+                  <dt>Showroom</dt>
+                  <dd>420 Mercer Atelier Row, Suite 300</dd>
+                </div>
+                <div>
+                  <dt>Hours</dt>
+                  <dd>Mon &ndash; Sat, 09:00 &ndash; 18:00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-name">Full Name</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Elena Vance" required />
+                </div>
+                <div class="form-field">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" name="email" placeholder="elena@example.com" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="How can we assist you today?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <p id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="brand-logo footer-logo">LUXORA</a>
+            <p class="footer-desc">
+              A minimalist lifestyle storefront curating refined fashion, audio electronics, skincare, and objects for modern living.
+            </p>
+            <div class="social-links" aria-label="Social media">
+              <a href="#contact" aria-label="LUXORA on Instagram" class="social-link" data-toast="Follow @luxora on Instagram (demo link)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a href="#contact" aria-label="LUXORA on Pinterest" class="social-link" data-toast="Explore LUXORA moodboards on Pinterest (demo link)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.64 19.31c-.09-.78-.17-1.99.04-2.85l1.2-5.08s-.31-.61-.31-1.52c0-1.42.82-2.49 1.85-2.49.87 0 1.29.65 1.29 1.44 0 .88-.56 2.19-.85 3.4-.24 1.02.51 1.85 1.52 1.85 1.82 0 3.22-1.92 3.22-4.69 0-2.45-1.76-4.17-4.28-4.17-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.34.08.1.09.19.07.29l-.28 1.15c-.04.19-.15.23-.34.14-1.26-.59-2.05-2.43-2.05-3.91 0-3.18 2.31-6.1 6.66-6.1 3.5 0 6.22 2.49 6.22 5.82 0 3.48-2.19 6.28-5.23 6.28-1.02 0-1.98-.53-2.31-1.16l-.63 2.4c-.23.88-.85 1.98-1.26 2.65A10 10 0 1 0 12 2z" />
+                </svg>
+              </a>
+              <a href="#contact" aria-label="LUXORA on X" class="social-link" data-toast="Visit LUXORA updates on X (demo link)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 4l16 16M20 4L4 20" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="#shop">All Products</a></li>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#new-arrivals">New Arrivals</a></li>
+              <li><a href="#offers">Seasonal Offers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Customer Support</h3>
+            <ul>
+              <li><button type="button" class="footer-link-btn" data-info-modal="shipping">Shipping &amp; Delivery</button></li>
+              <li><button type="button" class="footer-link-btn" data-info-modal="returns">Returns &amp; Exchanges</button></li>
+              <li><button type="button" class="footer-link-btn" data-info-modal="privacy">Privacy Policy</button></li>
+              <li><button type="button" class="footer-link-btn" data-info-modal="terms">Terms &amp; Conditions</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul>
+              <li>concierge@luxora-store.example</li>
+              <li>+1 (212) 555-0194</li>
+              <li>420 Mercer Atelier Row</li>
+              <li>Mon &ndash; Sat, 09:00 &ndash; 18:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2026</span> LUXORA. All rights reserved.</p>
+          <p>Static Frontend Showcase &middot; Built with HTML5, CSS3 &amp; Vanilla JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+    <aside id="cart-drawer" class="side-drawer side-drawer-right" aria-label="Shopping cart" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-title">Shopping Cart</span>
+          <span id="cart-drawer-subtitle" class="drawer-subtitle">0 items</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Close shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="drawer-body">
+        <!-- Dynamically populated by js/script.js -->
+      </div>
+
+      <div id="cart-footer" class="drawer-footer" hidden>
+        <form id="promo-form" class="promo-form" novalidate>
+          <input type="text" id="promo-input" placeholder="Promo code (LUXORA20)" aria-label="Promo code" />
+          <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+        </form>
+        <p id="promo-feedback" class="promo-feedback" aria-live="polite"></p>
+
+        <dl class="cart-totals">
+          <div>
+            <dt>Subtotal</dt>
+            <dd id="cart-subtotal">$0.00</dd>
+          </div>
+          <div id="discount-row" hidden>
+            <dt>Promo Discount (20%)</dt>
+            <dd id="cart-discount" class="discount-value">&minus;$0.00</dd>
+          </div>
+          <div>
+            <dt>Shipping</dt>
+            <dd id="cart-shipping">$0.00</dd>
+          </div>
+          <div class="total-row">
+            <dt>Total</dt>
+            <dd id="cart-total">$0.00</dd>
+          </div>
+        </dl>
+
+        <button type="button" id="checkout-btn" class="btn btn-primary btn-block">Proceed to Checkout</button>
+        <p class="checkout-note">Demo checkout only &mdash; no payment is processed.</p>
+      </div>
+    </aside>
+
+    <!-- SLIDE-OVER WISHLIST DRAWER -->
+    <aside id="wishlist-drawer" class="side-drawer side-drawer-right" aria-label="Wishlist" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-title">Wishlist</span>
+          <span id="wishlist-drawer-subtitle" class="drawer-subtitle">0 saved</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Close wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="wishlist-items-container" class="drawer-body">
+        <!-- Dynamically populated by js/script.js -->
+      </div>
+    </aside>
+
+    <!-- PRODUCT QUICK-VIEW MODAL -->
+    <div id="quickview-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="quickview-title" hidden>
+      <div class="modal-dialog modal-lg">
+        <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close quick view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="quickview-content" class="quickview-layout">
+          <!-- Dynamically populated by js/script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- STORE INFO & ORDER CONFIRMATION MODAL -->
+    <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+      <div class="modal-dialog modal-sm">
+        <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="info-modal-body" class="info-modal-body">
+          <!-- Dynamically populated by js/script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Main Vanilla JavaScript -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
