@@ -1,7 +1,7 @@
 /* ==========================================================================
    LUXORA — Modern Luxury E-Commerce Stylesheet
    Pure CSS3 | Light & Dark Themes | Responsive Mobile-First Layout
-   Palette: Obsidian Black, Crisp Ivory, Warm Sand Beige & Brushed Gold
+   Palette: Warm Cocoa Brown, Espresso, Soft Ivory Cream & Brushed Gold
    ========================================================================== */
 
 :root {
@@ -9,39 +9,39 @@
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Light Theme Colors (60-30-10 discipline) */
-  --bg-canvas: #faf8f5;
-  --bg-alt: #f2ede5;
-  --bg-card: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-header: rgba(250, 248, 245, 0.9);
-  --bg-dark-band: #141210;
+  /* Default Warm Brown Theme Colors (60-30-10 discipline) */
+  --bg-canvas: #3b2a20;
+  --bg-alt: #463226;
+  --bg-card: #4d382b;
+  --bg-elevated: #564032;
+  --bg-header: rgba(59, 42, 32, 0.92);
+  --bg-dark-band: #281c15;
 
-  --text-primary: #141210;
-  --text-secondary: #4e4841;
-  --text-muted: #696158;
-  --text-on-dark: #f7f4ee;
-  --text-on-dark-muted: #c6beb3;
+  --text-primary: #f7f0e6;
+  --text-secondary: #e3d5c3;
+  --text-muted: #cbb9a3;
+  --text-on-dark: #f7f0e6;
+  --text-on-dark-muted: #d1c1ad;
 
-  --accent-gold: #b89352;
-  --accent-gold-hover: #9f7c3e;
-  --accent-gold-soft: rgba(184, 147, 82, 0.13);
+  --accent-gold: #d8b26e;
+  --accent-gold-hover: #e7c687;
+  --accent-gold-soft: rgba(216, 178, 110, 0.16);
 
-  --border-subtle: rgba(20, 18, 16, 0.1);
-  --border-strong: rgba(20, 18, 16, 0.22);
+  --border-subtle: rgba(247, 240, 230, 0.14);
+  --border-strong: rgba(247, 240, 230, 0.28);
 
-  --status-success: #2f6b4f;
-  --status-error: #a63a3a;
+  --status-success: #8fd4ae;
+  --status-error: #f09a9a;
 
   /* Elevation & Shape */
   --radius-xs: 6px;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --shadow-card: 0 4px 20px rgba(20, 18, 16, 0.05);
-  --shadow-card-hover: 0 14px 34px rgba(20, 18, 16, 0.1);
-  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.18);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.24);
+  --shadow-card: 0 4px 20px rgba(18, 11, 7, 0.22);
+  --shadow-card-hover: 0 14px 34px rgba(18, 11, 7, 0.36);
+  --shadow-drawer: -12px 0 40px rgba(15, 9, 5, 0.42);
+  --shadow-modal: 0 24px 64px rgba(15, 9, 5, 0.5);
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,33 +54,33 @@
   --header-height: 70px;
 }
 
-/* Dark Theme Overrides */
+/* Deep Espresso Dark Theme Overrides */
 [data-theme='dark'] {
-  --bg-canvas: #0f0e0d;
-  --bg-alt: #171513;
-  --bg-card: #1d1b18;
-  --bg-elevated: #23201c;
-  --bg-header: rgba(15, 14, 13, 0.9);
-  --bg-dark-band: #1a1815;
+  --bg-canvas: #211610;
+  --bg-alt: #2b1e16;
+  --bg-card: #33241b;
+  --bg-elevated: #3c2b21;
+  --bg-header: rgba(33, 22, 16, 0.92);
+  --bg-dark-band: #18100c;
 
-  --text-primary: #f5f1e9;
-  --text-secondary: #cec6ba;
-  --text-muted: #a69d91;
-  --text-on-dark: #f7f4ee;
-  --text-on-dark-muted: #c6beb3;
+  --text-primary: #f7f0e6;
+  --text-secondary: #dfd0be;
+  --text-muted: #bea992;
+  --text-on-dark: #f7f0e6;
+  --text-on-dark-muted: #c9b6a1;
 
-  --accent-gold: #d4b06a;
-  --accent-gold-hover: #e2c282;
-  --accent-gold-soft: rgba(212, 176, 106, 0.16);
+  --accent-gold: #deb973;
+  --accent-gold-hover: #eccd8f;
+  --accent-gold-soft: rgba(222, 185, 115, 0.18);
 
-  --border-subtle: rgba(245, 241, 233, 0.11);
-  --border-strong: rgba(245, 241, 233, 0.24);
+  --border-subtle: rgba(247, 240, 230, 0.12);
+  --border-strong: rgba(247, 240, 230, 0.25);
 
-  --status-success: #6fc097;
-  --status-error: #e07b7b;
+  --status-success: #8fd4ae;
+  --status-error: #f09a9a;
 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover: 0 14px 34px rgba(0, 0, 0, 0.44);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 14px 34px rgba(0, 0, 0, 0.52);
 }
 
 /* --------------------------------------------------------------------------
@@ -198,8 +198,8 @@ ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #141210;
-  color: #f7f4ee;
+  background-color: #281c15;
+  color: #f7f0e6;
   transition: opacity 420ms var(--ease-out), visibility 420ms var(--ease-out);
 }
 
@@ -411,8 +411,8 @@ ul {
   justify-content: center;
   min-height: 36px;
   padding: 6px 40px;
-  background-color: #141210;
-  color: #f4f0e8;
+  background-color: #281c15;
+  color: #f7f0e6;
   font-size: 12px;
   letter-spacing: 0.02em;
   text-align: center;
@@ -628,8 +628,8 @@ ul {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: #141210;
-  color: #f7f4ee;
+  background-color: #281c15;
+  color: #f7f0e6;
 }
 
 .hero-media {
@@ -660,10 +660,10 @@ ul {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(16, 14, 12, 0.9) 0%,
-    rgba(16, 14, 12, 0.72) 42%,
-    rgba(16, 14, 12, 0.16) 78%,
-    rgba(16, 14, 12, 0.08) 100%
+    rgba(36, 24, 17, 0.92) 0%,
+    rgba(36, 24, 17, 0.74) 42%,
+    rgba(36, 24, 17, 0.18) 78%,
+    rgba(36, 24, 17, 0.08) 100%
   );
 }
 
@@ -1014,7 +1014,7 @@ ul {
   font-weight: 500;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23696158' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e3d5c3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
@@ -1022,6 +1022,11 @@ ul {
 .sort-control select:focus {
   outline: none;
   border-color: var(--accent-gold);
+}
+
+.sort-control select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -1096,14 +1101,14 @@ ul {
 }
 
 .card-icon-btn:hover {
-  background-color: #141210;
-  color: #faf8f5;
+  background-color: #281c15;
+  color: #f7f0e6;
   transform: scale(1.05);
 }
 
 .card-icon-btn.active {
   background-color: var(--accent-gold);
-  color: #141210;
+  color: #211610;
 }
 
 .card-icon-btn.active svg {
@@ -1128,7 +1133,7 @@ ul {
 }
 
 .product-discount-label {
-  color: var(--accent-gold-hover);
+  color: var(--accent-gold);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1362,7 +1367,7 @@ ul {
   font-family: var(--font-display);
   font-size: 26px;
   font-weight: 600;
-  color: var(--accent-gold-hover);
+  color: var(--accent-gold);
   line-height: 1.1;
 }
 
@@ -1474,8 +1479,8 @@ ul {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #141210;
-  color: #d4b06a;
+  background-color: #281c15;
+  color: #d8b26e;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
@@ -1666,8 +1671,8 @@ ul {
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  background-color: #141210;
-  color: #f4f0e8;
+  background-color: #241913;
+  color: #f7f0e6;
   padding: 72px 0 28px;
   border-top: 1px solid rgba(244, 240, 232, 0.08);
 }
@@ -2298,9 +2303,9 @@ ul {
 .toast {
   padding: 13px 18px;
   border-radius: var(--radius-xs);
-  background-color: #141210;
-  color: #f7f4ee;
-  border: 1px solid rgba(212, 176, 106, 0.35);
+  background-color: #241913;
+  color: #f7f0e6;
+  border: 1px solid rgba(216, 178, 110, 0.42);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   font-size: 13px;
   font-weight: 500;
